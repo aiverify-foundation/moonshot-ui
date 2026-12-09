@@ -85,3 +85,35 @@ test('renders EndpointsViewList', async () => {
 
   expect(screen.queryAllByText(mockEndpoints[0].name)).toHaveLength(2);
 });
+
+describe('when there are no endpoints', () => {
+  test('keeps "Create New Endpoint" available and hides "Edit Endpoint"', () => {
+    render(
+      <EndpointsViewList endpoints={[]}>
+        <div />
+      </EndpointsViewList>
+    );
+
+    expect(
+      screen.getByRole('link', { name: /create new endpoint/i })
+    ).toHaveAttribute('href', '/endpoints/new');
+    expect(
+      screen.queryByRole('link', { name: /edit endpoint/i })
+    ).not.toBeInTheDocument();
+  });
+
+  test('endpoints home page renders an empty state instead of throwing', async () => {
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => [],
+    }) as unknown as typeof fetch;
+
+    const { default: EndpointsHomepage } = await import(
+      '@/app/endpoints/(view)/page'
+    );
+    render(await EndpointsHomepage());
+
+    expect(screen.getByText(/no endpoints yet/i)).toBeInTheDocument();
+  });
+});
