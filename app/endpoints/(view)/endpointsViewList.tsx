@@ -85,17 +85,19 @@ function EndpointsViewList({ endpoints, children }: EndpointsViewListProps) {
           </ul>
           {children}
         </main>
-        <footer className="absolute bottom-0 w-full flex justify-end gap-4">
-          <Link href={`/endpoints/${selectedEndpointId}/edit`}>
-            <Button
-              size="lg"
-              mode={ButtonType.PRIMARY}
-              text="Edit Endpoint"
-              hoverBtnColor={colors.moongray[1000]}
-              pressedBtnColor={colors.moongray[900]}
-            />
-          </Link>
-        </footer>
+        {selectedEndpointId && (
+          <footer className="absolute bottom-0 w-full flex justify-end gap-4">
+            <Link href={`/endpoints/${selectedEndpointId}/edit`}>
+              <Button
+                size="lg"
+                mode={ButtonType.PRIMARY}
+                text="Edit Endpoint"
+                hoverBtnColor={colors.moongray[1000]}
+                pressedBtnColor={colors.moongray[900]}
+              />
+            </Link>
+          </footer>
+        )}
       </div>
     </MainSectionSurface>
   );

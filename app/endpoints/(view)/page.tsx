@@ -19,5 +19,12 @@ export default async function EndpointsHomepage() {
   }
 
   const allEndpoints = (result as ApiResult<LLMEndpoint[]>).data;
+  if (!allEndpoints.length) {
+    return (
+      <p className="text-[0.95rem] text-moongray-300">
+        No endpoints yet. Click &ldquo;Create New Endpoint&rdquo; to add one.
+      </p>
+    );
+  }
   return <EndpointDetails endpoint={allEndpoints[0]} />;
 }
